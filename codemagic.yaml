@@ -1,1 +1,18 @@
 
+workflows:
+  android-workflow:
+    name: Sonara Android
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 17
+    scripts:
+      - name: Prepare Android project
+        script: bash script_part1.sh
+      - name: Get packages
+        script: flutter pub get
+      - name: Build APK
+        script: flutter build apk --release
+    artifacts:
+      - build/**/outputs/**/*.apk
